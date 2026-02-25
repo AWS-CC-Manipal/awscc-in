@@ -1,11 +1,21 @@
+import Header from "@/components/views/Header/Header";
+import Hero from "@/components/views/Hero/Hero";
+import Services from "@/components/views/Services/Services";
+import Board from "@/components/views/Board/Board";
+import Events from "@/components/views/Events/Events";
+import Footer from "@/components/views/Footer/Footer";
+
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      {/* Optional overlay content */}
-      <div className="relative z-10 p-6 text-white">
-        <h1 className="text-2xl font-semibold">AWS Cloud Club</h1>
-        <p className="opacity-80">Welcome to the AWS Cloud Club community!</p>
-      </div>
-    </main>
+    <div className="bg-black min-h-screen">
+      <Header />
+      <main>
+        <Hero />
+        <Services />
+        <Board />
+        <Events />
+      </main>
+      <Footer />
+    </div>
   );
 }
