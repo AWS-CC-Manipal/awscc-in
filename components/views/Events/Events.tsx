@@ -1,68 +1,84 @@
-/* Example */
-import { LAYOUT } from "@/lib/design-tokens";
-import { H2, H3, Body, Muted } from "@/components/ui/typography/Text";
 import { Section } from "@/components/ui/Section";
+import { H2, Body } from "@/components/ui/typography/Text";
 
-const UPCOMING = [
-  { title: "S3 + CloudFront Static Hosting", date: "Feb 24", mode: "Workshop" },
-  { title: "IAM Basics for Real Projects", date: "Feb 28", mode: "Hands-on" },
-];
+type EventItem = {
+  title: string;
+  description: string;
+  status: "Upcoming" | "Past";
+};
 
-const RECENT = [
-  { title: "EC2 Deployments 101", date: "Feb 10", mode: "Workshop" },
-  { title: "Lambda + API Gateway Mini Project", date: "Feb 02", mode: "Build" },
+const EVENTS: EventItem[] = [
+  {
+    title: "AWS Hackathon 2026",
+    description:
+      "Build innovative cloud solutions and compete with top developers.",
+    status: "Upcoming",
+  },
+  {
+    title: "Cloud Workshop",
+    description:
+      "Hands-on AWS workshop covering deployment and architecture.",
+    status: "Past",
+  },
+  {
+    title: "Recruitment Drive",
+    description:
+      "Join AWS Cloud Club and become part of the next generation.",
+    status: "Upcoming",
+  },
+  {
+    title: "Cloud Bootcamp",
+    description:
+      "Beginner-friendly introduction to AWS and cloud fundamentals.",
+    status: "Upcoming",
+  },
 ];
 
 export function Events() {
   return (
     <Section id="events">
-      <div className="flex items-end justify-between gap-6">
-        <div>
-          <H2>Events</H2>
-          <Body className="mt-2">Workshops, build nights, and project reviews.</Body>
-        </div>
-        <a className="text-white/70 hover:text-white" href="#">
-          View all →
-        </a>
+
+      {/* Title */}
+      <div className="text-center mb-16">
+        <H2>Our Events</H2>
+        <Body className="mt-3">
+          Explore our workshops, hackathons, and recruitment events.
+        </Body>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className={LAYOUT.card}>
-          <H3>Upcoming</H3>
-          <div className="mt-4 space-y-3">
-            {UPCOMING.map((e) => (
-              <div key={e.title} className="rounded-xl border border-white/10 bg-black p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-white font-medium">{e.title}</span>
-                  <span className="text-white/60 text-sm">{e.date}</span>
-                </div>
-                <Muted className="mt-1">{e.mode}</Muted>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Sharp Grid Layout */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-white/10">
 
-        <div className={LAYOUT.card}>
-          <H3>Recent</H3>
-          <div className="mt-4 space-y-3">
-            {RECENT.map((e) => (
-              <div key={e.title} className="rounded-xl border border-white/10 bg-black p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-white font-medium">{e.title}</span>
-                  <span className="text-white/60 text-sm">{e.date}</span>
-                </div>
-                <Muted className="mt-1">{e.mode}</Muted>
-              </div>
-            ))}
+        {EVENTS.map((event, index) => (
+          <div
+            key={index}
+            className="border border-white/10 p-6 hover:bg-white/[0.02] transition"
+          >
+            <h3 className="text-white font-medium mb-3">
+              {event.title}
+            </h3>
+
+            <p className="text-white/70 text-sm mb-6">
+              {event.description}
+            </p>
+
+            <span
+              className={`text-xs px-3 py-1 border ${
+                event.status === "Upcoming"
+                  ? "border-green-500 text-green-400"
+                  : "border-white/20 text-white/60"
+              }`}
+            >
+              {event.status}
+            </span>
+
           </div>
-        </div>
+        ))}
+
       </div>
+
     </Section>
   );
 }
-
-// function Events() {
-//     return <></>
-// }
 
 export default Events;
