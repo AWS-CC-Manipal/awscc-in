@@ -1,41 +1,33 @@
-/* Example */
-import { LAYOUT } from "@/lib/design-tokens";
-import { H2, H3, Body, Muted } from "@/components/ui/typography/Text";
-import { Section } from "@/components/ui/Section";
+"use client";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { SecondaryNavbar } from "@/components/views/Services/core-header-navbar"; 
+import { CpuArchitecture } from "@/components/views/Services/cpu-architecture";
 
-const SERVICES = [
-  { name: "Amazon S3", desc: "Static hosting, assets, backups, and object storage." },
-  { name: "Amazon EC2", desc: "Compute for servers, APIs, and full-stack deployments." },
-  { name: "AWS Lambda", desc: "Serverless functions for event-driven workloads." },
-  { name: "Amazon RDS", desc: "Relational database for real projects (Postgres/MySQL)." },
+const AWS_SERVICES = [
+  { name: "S3", href: "S3", desc: "SIMPLE STORAGE SERVICE: SCALABLE OBJECT STORAGE IN THE CLOUD." },
+  { name: "DynamoDB", href: "DynamoDB", desc: "NOSQL DATABASE SERVICE FOR FAST, FLEXIBLE PERFORMANCE." },
+  { name: "Lambda", href: "Lambda", desc: "SERVERLESS COMPUTE: RUN CODE WITHOUT MANAGING SERVERS." },
+  { name: "EC2", href: "EC2", desc: "RESIZABLE COMPUTE CAPACITY VIA VIRTUAL SERVERS." },
 ];
 
-function Services() {
-  return (
-    <Section id="services">
-      <div className="flex items-end justify-between gap-6">
-        <div>
-          <H2>Services we teach</H2>
-          <Body className="mt-2">Hands-on workshops + mini-projects aligned with real deployment patterns.</Body>
-        </div>
-        <Muted className="hidden sm:block">Updated each semester</Muted>
-      </div>
+export function Services() {
+  const [activeTab, setActiveTab] = useState("S3");
+  const currentService = AWS_SERVICES.find(s => s.href === activeTab);
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((s) => (
-          <div key={s.name} className={LAYOUT.card}>
-            <H3>{s.name}</H3>
-            <Body className="mt-2">{s.desc}</Body>
-          </div>
-        ))}
+  return (
+    <section className="max-w-7xl mx-auto py-20 px-6">
+      <h2 className="text-zinc-500 font-mono text-[10px] mb-4 tracking-[0.5em] uppercase italic">Services</h2>
+      <SecondaryNavbar links={AWS_SERVICES} currentType={activeTab} onTypeChange={setActiveTab} />
+      <div className="border-x border-b border-zinc-800 bg-zinc-950/20 h-[500px] flex flex-col items-center justify-center relative overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div key={activeTab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="z-10 w-full flex flex-col items-center">
+            <div className="w-full max-w-2xl px-10"><CpuArchitecture text={activeTab} /></div>
+            <p className="mt-12 font-mono text-[10px] tracking-[0.6em] text-cyan-400 uppercase text-center px-4">{currentService?.desc}</p>
+          </motion.div>
+        </AnimatePresence>
       </div>
-    </Section>
+    </section>
   );
 }
-
-
-// function Services() {
-//     return <></>
-// }
-
-export default Services;
+export default Services
